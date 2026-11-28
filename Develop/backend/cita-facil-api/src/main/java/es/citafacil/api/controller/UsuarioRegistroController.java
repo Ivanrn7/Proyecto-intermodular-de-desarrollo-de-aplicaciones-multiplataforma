@@ -19,7 +19,7 @@ public class UsuarioRegistroController {
         this.usuarioService = usuarioService;
     }
 
-    @PostMapping("/registro")
+/*    @PostMapping("/registro")
     public ResponseEntity<UsuarioResponse> registrarUsuario(
             @Valid @RequestBody UsuarioRegistroRequest request) {
 
@@ -28,4 +28,23 @@ public class UsuarioRegistroController {
 
         return ResponseEntity.status(HttpStatus.CREATED).body(usuario);
     }
+}*/
+@PostMapping("/registro")
+public ResponseEntity<UsuarioResponse> registrarUsuario(
+        @Valid @RequestBody UsuarioRegistroRequest request) {
+
+    System.out.println("REGISTRO 1: Petición recibida");
+
+    UsuarioResponse usuario =
+            usuarioService.registrarUsuario(request);
+
+    System.out.println("REGISTRO 2: Servicio completado");
+    System.out.println("REGISTRO 3: ID usuario: " + usuario.idUsuario());
+
+    ResponseEntity<UsuarioResponse> respuesta =
+            ResponseEntity.status(HttpStatus.CREATED).body(usuario);
+
+    System.out.println("REGISTRO 4: Preparando respuesta HTTP 201");
+
+    return respuesta;
 }
