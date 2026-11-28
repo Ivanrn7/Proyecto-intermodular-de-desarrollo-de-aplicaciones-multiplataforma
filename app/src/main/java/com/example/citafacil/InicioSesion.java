@@ -84,36 +84,25 @@ public class InicioSesion extends AppCompatActivity {
 
         // Comprobar correo vacío
         if (correo.isEmpty()) {
-            Log.d(TAG, "El correo está vacío");
-
             P1_TextoCorreo.setError("Introduce tu correo electrónico");
             P1_TextoCorreo.requestFocus();
             return;
         }
 
-        Log.d(TAG, "Correo comprobado");
-
         // Comprobar formato del correo
         if (!Patterns.EMAIL_ADDRESS.matcher(correo).matches()) {
-            Log.d(TAG, "El formato del correo no es válido");
-
             P1_TextoCorreo.setError("Introduce un correo válido");
             P1_TextoCorreo.requestFocus();
             return;
         }
 
-        Log.d(TAG, "Formato del correo correcto");
-
         // Comprobar contraseña vacía
         if (contrasena.isEmpty()) {
-            Log.d(TAG, "La contraseña está vacía");
-
             P1_Contrasena.setError("Introduce tu contraseña");
             P1_Contrasena.requestFocus();
             return;
         }
 
-        Log.d(TAG, "Contraseña comprobada");
         Log.d(TAG, "Preparando petición al backend");
 
         // Desactivar botón mientras se realiza la petición
@@ -121,8 +110,6 @@ public class InicioSesion extends AppCompatActivity {
 
         // Crear objeto con las credenciales
         LoginRequest request = new LoginRequest(correo, contrasena);
-
-        Log.d(TAG, "Enviando petición POST de login");
 
         // Enviar petición al backend
         apiService.iniciarSesion(request).enqueue(new Callback<LoginResponse>() {
@@ -144,7 +131,7 @@ public class InicioSesion extends AppCompatActivity {
 
                     Log.d(TAG, "Autenticación correcta");
 
-                    // Guardar información de autenticación
+                    // Guardar información de autenticación y usuario
                     SharedPreferences preferences =
                             getSharedPreferences("CitaFacil", MODE_PRIVATE);
 
@@ -152,6 +139,7 @@ public class InicioSesion extends AppCompatActivity {
                             .putString("token", loginResponse.getToken())
                             .putString("tipo", loginResponse.getTipo())
                             .putLong("expiraEn", loginResponse.getExpiraEn())
+                            .putString("nombre", loginResponse.getNombre())
                             .apply();
 
                     Toast.makeText(
@@ -189,15 +177,18 @@ public class InicioSesion extends AppCompatActivity {
                     Call<LoginResponse> call,
                     Throwable t
             ) {
-                Log.e(TAG, "Error de conexión con el backend: " + ApiClient.getBaseUrl(), t);
+
+                Log.e(TAG, "Error de conexión con el backend: "
+                        + ApiClient.getBaseUrl(), t);
 
                 P1_BotonIniciar.setEnabled(true);
 
                 String mensajeError;
+
                 if (t instanceof java.net.SocketTimeoutException) {
-                    mensajeError = "Tiempo de espera agotado (10.0.2.2:8080). Comprueba que el servidor backend está en ejecución.";
+                    mensajeError = "Tiempo de espera agotado. Comprueba que el backend está en ejecución.";
                 } else if (t instanceof java.net.ConnectException) {
-                    mensajeError = "Conexión rechazada (10.0.2.2:8080). Asegúrate de tener iniciado el backend en el puerto 8080.";
+                    mensajeError = "Conexión rechazada. Comprueba que el backend está iniciado.";
                 } else {
                     mensajeError = "Error de conexión: " + t.getLocalizedMessage();
                 }

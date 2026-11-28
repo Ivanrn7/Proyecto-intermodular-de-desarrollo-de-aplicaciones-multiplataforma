@@ -2,9 +2,11 @@
 package com.example.citafacil;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -12,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 public class PantallaPrincipal extends AppCompatActivity {
 
     private EditText P3_TextoBuscar;
+    private TextView P3_TextoBienvenida;
 
     private ImageButton P3_Notificacion;
     private ImageButton P3_BotonBuscar;
@@ -38,6 +41,10 @@ public class PantallaPrincipal extends AppCompatActivity {
 
         EdgeToEdge.enable(this);
         setContentView(R.layout.pantalla_principal);
+
+        // Saludo personalizado
+        P3_TextoBienvenida = findViewById(R.id.P3_TextoBienvenida);
+        mostrarBienvenida();
 
         // Buscador
         P3_TextoBuscar = findViewById(R.id.P3_TextoBuscar);
@@ -105,7 +112,26 @@ public class PantallaPrincipal extends AppCompatActivity {
         });
     }
 
-    // Método para abrir la pantalla de negocios
+    /**
+     * Recupera el nombre del usuario y muestra un saludo.
+     */
+    private void mostrarBienvenida() {
+
+        SharedPreferences preferencias =
+                getSharedPreferences("CitaFacil", MODE_PRIVATE);
+
+        String nombre = preferencias.getString("nombre", "");
+
+        if (nombre != null && !nombre.trim().isEmpty()) {
+            P3_TextoBienvenida.setText("¡Hola, " + nombre + "! 👋");
+        } else {
+            P3_TextoBienvenida.setText("¡Bienvenido a CitaFácil!");
+        }
+    }
+
+    /**
+     * Abre la pantalla de negocios con la categoría seleccionada.
+     */
     private void abrirNegocios(String categoria) {
 
         Intent intent = new Intent(

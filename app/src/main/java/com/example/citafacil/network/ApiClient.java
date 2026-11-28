@@ -10,7 +10,9 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class ApiClient {
 
-    private static String baseUrl = "http://127.0.0.1:8080/";
+    private static String baseUrl =
+            "https://cita-facil-api.onrender.com/";
+
     private static Retrofit retrofit;
 
     public static String getBaseUrl() {
@@ -18,27 +20,42 @@ public class ApiClient {
     }
 
     public static void setBaseUrl(String newBaseUrl) {
-        if (newBaseUrl == null) return;
-        baseUrl = newBaseUrl.endsWith("/") ? newBaseUrl : newBaseUrl + "/";
-        retrofit = null; // Reiniciar Retrofit con la nueva URL base
+        if (newBaseUrl == null || newBaseUrl.trim().isEmpty()) {
+            return;
+        }
+
+        baseUrl = newBaseUrl.endsWith("/")
+                ? newBaseUrl
+                : newBaseUrl + "/";
+
+        retrofit = null;
     }
 
     public static Retrofit getClient() {
-        if (retrofit == null) {
-            HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
-            logging.setLevel(HttpLoggingInterceptor.Level.BASIC);
 
-            OkHttpClient okHttpClient = new OkHttpClient.Builder()
-                    .connectTimeout(15, TimeUnit.SECONDS)
-                    .readTimeout(15, TimeUnit.SECONDS)
-                    .writeTimeout(15, TimeUnit.SECONDS)
-                    .addInterceptor(logging)
-                    .build();
+        if (retrofit == null) {
+
+            HttpLoggingInterceptor logging =
+                    new HttpLoggingInterceptor();
+
+            logging.setLevel(
+                    HttpLoggingInterceptor.Level.BASIC
+            );
+
+            OkHttpClient okHttpClient =
+                    new OkHttpClient.Builder()
+                            .connectTimeout(30, TimeUnit.SECONDS)
+                            .readTimeout(90, TimeUnit.SECONDS)
+                            .writeTimeout(30, TimeUnit.SECONDS)
+                            .addInterceptor(logging)
+                            .build();
 
             retrofit = new Retrofit.Builder()
                     .baseUrl(baseUrl)
                     .client(okHttpClient)
-                    .addConverterFactory(GsonConverterFactory.create())
+                    .addConverterFactory(
+                            GsonConverterFactory.create()
+                    )
                     .build();
         }
 

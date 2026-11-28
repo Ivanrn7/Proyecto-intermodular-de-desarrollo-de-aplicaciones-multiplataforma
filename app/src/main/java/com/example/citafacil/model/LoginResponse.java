@@ -1,4 +1,3 @@
-
 package com.example.citafacil.model;
 
 public class LoginResponse {
@@ -6,6 +5,7 @@ public class LoginResponse {
     private String token;
     private String tipo;
     private long expiraEn;
+    private String nombre;
 
     public String getToken() {
         return token;
@@ -17,5 +17,9 @@ public class LoginResponse {
 
     public long getExpiraEn() {
         return expiraEn;
+    }
+
+    public String getNombre() {
+        return nombre;
     }
 }

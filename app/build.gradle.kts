@@ -1,9 +1,11 @@
+
 plugins {
     alias(libs.plugins.android.application)
 }
 
 android {
     namespace = "com.example.citafacil"
+
     compileSdk {
         version = release(37)
     }
@@ -22,10 +24,15 @@ android {
         release {
             optimization {
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
+                packageScope = setOf(
+                    "androidx.**",
+                    "kotlin.**",
+                    "kotlinx.**"
+                )
             }
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -33,16 +40,37 @@ android {
 }
 
 dependencies {
+
+    // =================================
+    // DEPENDENCIAS DE ANDROID
+    // =================================
+
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
     implementation(libs.constraintlayout)
     implementation(libs.material)
     implementation(libs.play.services.maps)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.espresso.core)
-    androidTestImplementation(libs.ext.junit)
-    // Comunicación con la API REST
+
+    // =================================
+    // COMUNICACIÓN CON EL BACKEND
+    // =================================
+
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
     implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+
+    // =================================
+    // PRUEBAS UNITARIAS - JUNIT 4
+    // =================================
+
+    testImplementation("junit:junit:4.13.2")
+
+    // =================================
+    // PRUEBAS INSTRUMENTALES - ANDROID
+    // =================================
+
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
+    androidTestImplementation("androidx.test:runner:1.7.0")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
+    androidTestImplementation("androidx.test.espresso:espresso-intents:3.6.1")
 }
