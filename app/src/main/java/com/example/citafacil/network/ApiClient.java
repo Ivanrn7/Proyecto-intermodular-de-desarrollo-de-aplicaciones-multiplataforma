@@ -45,7 +45,7 @@ public class ApiClient {
             OkHttpClient okHttpClient =
                     new OkHttpClient.Builder()
                             .connectTimeout(30, TimeUnit.SECONDS)
-                            .readTimeout(90, TimeUnit.SECONDS)
+                            .readTimeout(180, TimeUnit.SECONDS)
                             .writeTimeout(30, TimeUnit.SECONDS)
                             .addInterceptor(logging)
                             .build();

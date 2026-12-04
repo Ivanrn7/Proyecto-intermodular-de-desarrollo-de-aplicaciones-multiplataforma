@@ -9,9 +9,13 @@ import com.example.citafacil.model.UsuarioResponse;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.POST;
+import okhttp3.ResponseBody;
+import retrofit2.http.GET;
 
 public interface ApiService {
 
+    @GET("api/health")
+    Call<ResponseBody> comprobarServidor();
     @POST("api/usuarios/login")
     Call<LoginResponse> iniciarSesion(
             @Body LoginRequest request
