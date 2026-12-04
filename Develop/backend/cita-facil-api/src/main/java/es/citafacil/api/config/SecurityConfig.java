@@ -57,16 +57,30 @@ public class SecurityConfig {
                 .httpBasic(basic -> basic.disable())
                 .formLogin(form -> form.disable())
                 .authorizeHttpRequests(auth -> auth
+
+                        // Registro y login públicos
                         .requestMatchers(
                                 HttpMethod.POST,
                                 "/api/usuarios/registro",
                                 "/api/usuarios/login"
                         ).permitAll()
+
+                        // Comprobar disponibilidad del servidor
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/api/health"
+                        ).permitAll()
+
+                        // Consultar servicios públicos
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/negocios/*/servicios"
                         ).permitAll()
+
+                        // Errores
                         .requestMatchers("/error").permitAll()
+
+                        // El resto requiere autenticación
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(
