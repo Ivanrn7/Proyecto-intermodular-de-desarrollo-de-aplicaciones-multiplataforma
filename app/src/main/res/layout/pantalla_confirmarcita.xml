@@ -171,7 +171,7 @@
                         android:id="@+id/textView20"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="aqui va la fecha"
+                        android:text="Fecha"
                         android:textColor="#475569"
                         android:textSize="13sp" />
                 </LinearLayout>
