@@ -45,9 +45,10 @@
         android:layout_width="420dp"
         android:layout_height="228dp"
         android:background="#BEFFFFFF"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        tools:layout_editor_absoluteY="246dp">
+        app:layout_constraintTop_toTopOf="parent">
 
         <TextView
             android:id="@+id/P4_TextoNombreNegocio"
@@ -63,35 +64,38 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
+        android:layout_marginBottom="8dp"
         android:text="SERVICIOS"
         android:textColor="#3F51B5"
         android:textSize="20sp"
-        app:layout_constraintStart_toStartOf="parent"
-        tools:layout_editor_absoluteY="435dp" />
+        app:layout_constraintBottom_toBottomOf="@+id/P4_ImagenNegocio"
+        app:layout_constraintStart_toStartOf="parent" />
 
     <TextView
         android:id="@+id/P4_TextoInformacion"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="24dp"
+        android:layout_marginBottom="8dp"
         android:text="INFORMACION"
         android:textColor="#3F51B5"
         android:textSize="20sp"
-        app:layout_constraintStart_toEndOf="@+id/P4_TextoServicio"
-        tools:layout_editor_absoluteY="435dp" />
+        app:layout_constraintBottom_toBottomOf="@+id/P4_ImagenNegocio"
+        app:layout_constraintStart_toEndOf="@+id/P4_TextoServicio" />
 
     <TextView
         android:id="@+id/P4_TextoOpciones"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginEnd="8dp"
+        android:layout_marginBottom="8dp"
         android:text="OPCIONES"
         android:textColor="#3F51B5"
         android:textSize="20sp"
+        app:layout_constraintBottom_toBottomOf="@+id/P4_ImagenNegocio"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintHorizontal_bias="0.619"
-        app:layout_constraintStart_toEndOf="@+id/P4_TextoInformacion"
-        tools:layout_editor_absoluteY="435dp" />
+        app:layout_constraintStart_toEndOf="@+id/P4_TextoInformacion" />
 
     <TextView
         android:id="@+id/p4_BotonTratamientoFacial"
