@@ -30,7 +30,7 @@ public class NegocioServicios extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.pantalla_negocio_servicios);
 
-        // 1. Vincular los cuatro servicios del XML
+        // Vincular servicios
         txtTratamientoFacial =
                 findViewById(R.id.p4_BotonTratamientoFacial);
 
@@ -43,45 +43,45 @@ public class NegocioServicios extends AppCompatActivity {
         txtAfeitado =
                 findViewById(R.id.p4_BotonAfeitado);
 
-        // 2. Vincular botones de navegación
+        // Vincular navegación
         btnVolverInferior =
                 findViewById(R.id.p4_BotonVolver);
 
         btnAtrasSuperior =
                 findViewById(R.id.P4_BotonAtras);
 
-        // 3. Seleccionar tratamiento facial
+        // Seleccionar tratamiento facial
         txtTratamientoFacial.setOnClickListener(v ->
                 abrirSeleccionFecha("Tratamiento facial", "25 €")
         );
 
-        // 4. Seleccionar manicura / pedicura
+        // Seleccionar manicura / pedicura
         txtManicuraPedicura.setOnClickListener(v ->
                 abrirSeleccionFecha("Manicura / Pedicura", "20 €")
         );
 
-        // 5. Seleccionar corte de pelo
+        // Seleccionar corte de pelo
         txtCortePelo.setOnClickListener(v ->
                 abrirSeleccionFecha("Corte de pelo", "15 €")
         );
 
-        // 6. Seleccionar afeitado
+        // Seleccionar afeitado
         txtAfeitado.setOnClickListener(v ->
                 abrirSeleccionFecha("Afeitado", "10 €")
         );
 
-        // 7. Botón inferior volver
+        // Volver desde el botón inferior
         btnVolverInferior.setOnClickListener(v ->
                 irAPantallaPrincipal()
         );
 
-        // 8. Botón superior atrás
+        // Volver desde el botón superior
         btnAtrasSuperior.setOnClickListener(v ->
                 irAPantallaPrincipal()
         );
     }
 
-    // Abrir pantalla de selección de fecha y hora
+    // Abrir selección de fecha y hora
     private void abrirSeleccionFecha(String servicio, String precio) {
 
         Intent intent = new Intent(
@@ -89,7 +89,6 @@ public class NegocioServicios extends AppCompatActivity {
                 NegocioHoraYFecha.class
         );
 
-        // Enviar los datos del servicio seleccionado
         intent.putExtra("SERVICIO_SELECCIONADO", servicio);
         intent.putExtra("PRECIO_SELECCIONADO", precio);
         intent.putExtra("LOCALIZACION_NEGOCIO", DIRECCION);

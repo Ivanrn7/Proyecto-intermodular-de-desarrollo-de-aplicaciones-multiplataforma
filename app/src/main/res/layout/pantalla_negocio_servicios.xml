@@ -12,43 +12,12 @@
         android:layout_marginStart="32dp"
         android:layout_marginBottom="16dp"
         android:backgroundTint="#FFFFFF"
-        android:text="volver"
+        android:text="Volver"
         android:textColor="#03A9F4"
-        android:textColorLink="#03A9F4"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:strokeColor="#03A9F4"
         app:strokeWidth="2dp" />
-
-    <TextView
-        android:id="@+id/p4_BotonAfeitado"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="32dp"
-        android:layout_marginTop="24dp"
-        android:clickable="true"
-        android:focusable="true"
-        android:gravity="center"
-        android:text="Afeitado"
-        android:textColor="@color/design_default_color_primary_variant"
-        android:textColorLink="#3F51B5"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/p4_BotonCorte" />
-
-    <TextView
-        android:id="@+id/p4_BotonCorte"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="32dp"
-        android:layout_marginTop="24dp"
-        android:clickable="true"
-        android:focusable="true"
-        android:gravity="center"
-        android:text="Corte de pelo"
-        android:textColor="@color/design_default_color_primary_variant"
-        android:textColorLink="#3F51B5"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/P4_ImagenNegocio" />
 
     <ImageButton
         android:id="@+id/P4_BotonAtras"
@@ -56,9 +25,7 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:layout_marginTop="8dp"
-        android:layout_marginEnd="32dp"
         android:backgroundTint="#03A9F4"
-        app:layout_constraintEnd_toStartOf="@+id/logoAppP3"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@android:drawable/ic_menu_revert" />
@@ -125,5 +92,57 @@
         app:layout_constraintHorizontal_bias="0.619"
         app:layout_constraintStart_toEndOf="@+id/P4_TextoInformacion"
         tools:layout_editor_absoluteY="435dp" />
+
+    <TextView
+        android:id="@+id/p4_BotonTratamientoFacial"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="16dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:text="Tratamiento facial - 25 €"
+        android:textColor="@color/design_default_color_primary_variant"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/P4_TextoServicio" />
+
+    <TextView
+        android:id="@+id/p4_BotonManicuraPedicura"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="12dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:text="Manicura / Pedicura - 20 €"
+        android:textColor="@color/design_default_color_primary_variant"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/p4_BotonTratamientoFacial" />
+
+    <TextView
+        android:id="@+id/p4_BotonCorte"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="12dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:text="Corte de pelo - 15 €"
+        android:textColor="@color/design_default_color_primary_variant"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/p4_BotonManicuraPedicura" />
+
+    <TextView
+        android:id="@+id/p4_BotonAfeitado"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="12dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:text="Afeitado - 10 €"
+        android:textColor="@color/design_default_color_primary_variant"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/p4_BotonCorte" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
