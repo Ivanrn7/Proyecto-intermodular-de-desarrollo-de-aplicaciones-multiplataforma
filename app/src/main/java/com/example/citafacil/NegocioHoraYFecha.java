@@ -44,6 +44,45 @@ public class NegocioHoraYFecha extends AppCompatActivity {
         mesSeleccionado = calendar.get(Calendar.MONTH);
         diaSeleccionado = calendar.get(Calendar.DAY_OF_MONTH);
 
+        // Inicializar hora actual
+        horaSeleccionada = calendar.get(Calendar.HOUR_OF_DAY);
+        minutoSeleccionado = calendar.get(Calendar.MINUTE);
+
+        // Recuperar datos anteriores si volvemos desde ConfirmarCita
+        Intent datosAnteriores = getIntent();
+
+        if (datosAnteriores.hasExtra("AÑO")) {
+
+            anoSeleccionado = datosAnteriores.getIntExtra("AÑO", anoSeleccionado);
+            mesSeleccionado = datosAnteriores.getIntExtra("MES", mesSeleccionado + 1) - 1;
+            diaSeleccionado = datosAnteriores.getIntExtra("DIA", diaSeleccionado);
+
+            horaSeleccionada = datosAnteriores.getIntExtra("HORA", horaSeleccionada);
+            minutoSeleccionado = datosAnteriores.getIntExtra("MINUTO", minutoSeleccionado);
+
+            // Restaurar fecha en el calendario
+            Calendar fechaAnterior = Calendar.getInstance();
+            fechaAnterior.set(
+                    anoSeleccionado,
+                    mesSeleccionado,
+                    diaSeleccionado
+            );
+
+            calendario.setDate(fechaAnterior.getTimeInMillis());
+
+            // Restaurar hora
+            if (android.os.Build.VERSION.SDK_INT >=
+                    android.os.Build.VERSION_CODES.M) {
+
+                timePicker.setHour(horaSeleccionada);
+                timePicker.setMinute(minutoSeleccionado);
+
+            } else {
+                timePicker.setCurrentHour(horaSeleccionada);
+                timePicker.setCurrentMinute(minutoSeleccionado);
+            }
+        }
+
         // Capturar fecha seleccionada
         calendario.setOnDateChangeListener((view, year, month, dayOfMonth) -> {
             anoSeleccionado = year;
@@ -70,8 +109,19 @@ public class NegocioHoraYFecha extends AppCompatActivity {
                     ConfirmarCita.class
             );
 
+            // Enviar servicio, precio y localización
+            intent.putExtra("SERVICIO_SELECCIONADO",
+                    getIntent().getStringExtra("SERVICIO_SELECCIONADO"));
+
+            intent.putExtra("PRECIO_SELECCIONADO",
+                    getIntent().getStringExtra("PRECIO_SELECCIONADO"));
+
+            intent.putExtra("LOCALIZACION_NEGOCIO",
+                    getIntent().getStringExtra("LOCALIZACION_NEGOCIO"));
+
+            // Enviar fecha y hora
             intent.putExtra("AÑO", anoSeleccionado);
-            intent.putExtra("MES", mesSeleccionado);
+            intent.putExtra("MES", mesSeleccionado + 1);
             intent.putExtra("DIA", diaSeleccionado);
             intent.putExtra("HORA", horaSeleccionada);
             intent.putExtra("MINUTO", minutoSeleccionado);
